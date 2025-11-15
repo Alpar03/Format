@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slideshow</title>
+<style>
+body {
+  margin: 0;
+  padding: 0;
+}
+.slideshow-container {
+  position: relative;
+  max-width: 100%;
+  margin: auto;
+  overflow: hidden;
+}
+.slideshow-slide {
+  display: none;
+  width: 100%;
+}
+.slideshow-slide img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0,0,0,0.5);
+  color: white;
+  font-size: 24px;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+  z-index: 10;
+}
+.prev { left: 10px; }
+.next { right: 10px; }
+</style>
+</head>
+<body>
+
+<div class="slideshow-container">
+  <div class="slideshow-slide">
+    <img src="https://format.creatorcdn.com/25f82b73-1890-4660-9307-db3e070b8b6f/0/0/0/0,0,2974,2974,2500,2974/0-0-0/a06f872b-9c34-4484-a37f-ea79026ed2cc/1/1/Fabric+mockup2.jpg" alt="">
+  </div>
+  <div class="slideshow-slide">
+    <img src="https://format.creatorcdn.com/25f82b73-1890-4660-9307-db3e070b8b6f/0/0/0/0,0,2974,2974,2500,2974/0-0-0/b7fbddc1-770e-40c2-8f39-6d236e065217/1/1/Fabric+mockup1.jpg" alt="">
+  </div>
+  <div class="slideshow-slide">
+    <img src="https://format.creatorcdn.com/25f82b73-1890-4660-9307-db3e070b8b6f/0/0/0/0,0,2576,3435,2500,3435/0-0-0/70d579e2-ccb5-48cc-add7-5bcc81bd662e/1/1/20250415_155716.jpg" alt="">
+  </div>
+  <div class="slideshow-slide">
+    <img src="https://format.creatorcdn.com/25f82b73-1890-4660-9307-db3e070b8b6f/0/0/0/0,0,1536,2048,2500,2048/0-0-0/5446fe58-09da-4287-b16e-8867dce38fa0/1/1/Messenger_creation_5ED6B485-BC91-435C-97A5-5BBAB2996E29.jpeg" alt="">
+  </div>
+
+  <button class="prev" onclick="changeSlide(-1)">‹</button>
+  <button class="next" onclick="changeSlide(1)">›</button>
+</div>
+
+<script>
+let slideIndex = 0;
+const slides = document.getElementsByClassName("slideshow-slide");
+
+function showSlide(n) {
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+  slides[n].style.display = "block";
+}
+
+function changeSlide(n) {
+  slideIndex += n;
+  if (slideIndex >= slides.length) slideIndex = 0;
+  if (slideIndex < 0) slideIndex = slides.length - 1;
+  showSlide(slideIndex);
+}
+
+// Auto-slide every 4 seconds
+function autoSlide() {
+  slideIndex++;
+  if (slideIndex >= slides.length) slideIndex = 0;
+  showSlide(slideIndex);
+  setTimeout(autoSlide, 4000);
+}
+
+// Initialize
+showSlide(slideIndex);
+setTimeout(autoSlide, 4000);
+</script>
+
+</body>
+</html>
